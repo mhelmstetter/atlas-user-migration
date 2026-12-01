@@ -98,7 +98,9 @@ def convert_privilege_to_unformatted_actions(privilege, actions):
         else:
             if privilege["resource"]["collection"] is None:
                 print("no collection: " + str(privilege["resource"]))
-            else:    
+            else:
+                if privilege["resource"]["collection"] != "" and action == "LIST_COLLECTIONS":
+                    privilege["resource"]["collection"] = ""
                 actions[action].append(privilege["resource"])
     return actions
 
@@ -134,7 +136,7 @@ def migrate_roles():
         if role["isBuiltin"]:
             continue
         actions = convert_privileges_to_actions(role["privileges"])
-        #print(actions)
+        print("**actions: " + str(actions))
         formatted_role = {
             "roleName": role["role"],
             "actions": actions,
